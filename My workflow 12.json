@@ -1,0 +1,160 @@
+{
+  "name": "My workflow 12",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Hi there! 👋\nMy name is Risty. How can I assist you today?",
+        "availableInChat": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "69000e4b-e6ce-4ab7-8526-64d04148ec50",
+      "name": "When chat message received",
+      "webhookId": "9d160ab9-ebba-41de-be10-6e10cc4cde43"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Kamu adalah asisten toko Snack Risty. Jawab pertanyaan pelanggan tentang produk dan harga menggunakan data dari Google Sheets secara ramah"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        176,
+        0
+      ],
+      "id": "c0215c18-59ca-4594-a69b-c50f4886c7fc",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.0-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        160,
+        160
+      ],
+      "id": "7db15f0d-8a0e-435a-8dff-f90ff7ba4148",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "LtmTWz4QOMxiARXj",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        272,
+        176
+      ],
+      "id": "dca1e87f-3dce-4b2c-9271-82fba12e8cf0",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1jMb10NmldNHzq7t5Gmkh5-TzTZe4342A8Ie0AeAip5U",
+          "mode": "list",
+          "cachedResultName": "Data Produk Snack Risty",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1jMb10NmldNHzq7t5Gmkh5-TzTZe4342A8Ie0AeAip5U/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1jMb10NmldNHzq7t5Gmkh5-TzTZe4342A8Ie0AeAip5U/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        320,
+        176
+      ],
+      "id": "abc4d498-cf63-41d6-a835-3eb0117ebdeb",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "709roqN3qRJwNfs7",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "6b5fe37b-141f-4d39-8e45-1d521edb6957",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a71d7d75f5873cda0734e7eb50f25e65dcfb6b6015fb5332930b401d0a034adf"
+  },
+  "id": "7zGHKmnFP0YiZt0p",
+  "tags": []
+}
